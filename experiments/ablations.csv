@@ -1,0 +1,8 @@
+id,experiment,variant_vs_adopted,metric,f1_variant,f1_adopted,delta,cost,decision
+1,OWLv2 input resolution,native 640 px vs upscaled 960 px,box F1,,0.6837,,,"technical failure (fixed position embeddings); keep 960"
+2,Mask clean-up,clip only vs clip + closing + small-component filter,mask F1,0.6502,0.6512,-0.0010,,keep clean-up
+3,SAM2 size,Hiera small vs base_plus,mask F1,0.6429,0.6512,-0.0083,0.587 vs 0.735 s/img,keep base_plus
+5,Detector prompts,1 template vs 4 templates,box F1,0.6809,0.6837,-0.0028,0.88 vs 1.13 s/img,keep 4 templates
+6,Threshold,per category (97/120) vs global 0.22,box F1,0.6319,0.6837,-0.0517,no extra passes,not adopted
+7,Threshold,per size x frequency bucket vs global 0.22,box F1,0.6822,0.6837,-0.0015,no extra passes,"not adopted (also dropped Kaggle public score 0.6817 -> 0.6609)"
+8,Second detector,OWLv2 only vs OWLv2 + YOLO-World consensus,box F1,0.6350,0.6837,-0.0486,+0.142 s/img (YOLO-World),keep consensus

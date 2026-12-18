@@ -50,6 +50,9 @@ models = [
 viz = ["matplotlib", "pandas"]
 dev = ["pytest>=7", "ruff"]
 
+[project.scripts]
+scene-understanding = "scene_understanding.cli:main"
+
 [project.urls]
 Repository = "https://github.com/AgusCeballosPratto/zero-shot-scene-understanding"
 
