@@ -31,9 +31,13 @@ def _definitions() -> dict[str, str]:
             tree = ast.parse(source)
         except SyntaxError:
             continue
+        src_lines = source.split("\n")
         for node in tree.body:
             if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
-                defs[node.name] = ast.get_source_segment(source, node)
+                # Include decorators (@contextmanager, @torch.no_grad(), ...), which
+                # ast.get_source_segment leaves out.
+                start = min([d.lineno for d in node.decorator_list] + [node.lineno])
+                defs[node.name] = "\n".join(src_lines[start - 1:node.end_lineno])
             elif isinstance(node, (ast.Assign, ast.AnnAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 for t in targets:
