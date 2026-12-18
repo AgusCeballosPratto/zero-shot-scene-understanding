@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "scene-understanding"
 version = "1.0.0"
 description = "Zero-shot scene understanding: open-vocabulary detection (OWLv2 + YOLO-World), SAM2 segmentation and LLM-grounded QA over structured scene graphs."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
   { name = "Agustín José Ceballos Pratto" },
@@ -18,7 +19,6 @@ authors = [
 keywords = ["computer-vision", "open-vocabulary-detection", "owlv2", "yolo-world", "sam2", "scene-graph", "llm", "lvis"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Image Recognition",
 ]
