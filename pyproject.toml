@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scene-understanding"
+version = "1.0.0"
+description = "Zero-shot scene understanding: open-vocabulary detection (OWLv2 + YOLO-World), SAM2 segmentation and LLM-grounded QA over structured scene graphs."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Agustín José Ceballos Pratto" },
+  { name = "Alan Yair Ghibaudo" },
+  { name = "Sebastián Sidorowicz" },
+  { name = "Genaro Agustín Villegas" },
+]
+keywords = ["computer-vision", "open-vocabulary-detection", "owlv2", "yolo-world", "sam2", "scene-graph", "llm", "lvis"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+# Core dependencies: lightweight, enough for RLE, properties, evaluation and the QA engine.
+dependencies = [
+  "numpy",
+  "pillow",
+  "opencv-python-headless",
+  "scikit-learn",
+  "scipy",
+  "jsonschema",
+  "pydantic>=2",
+  "pyyaml",
+  "rapidfuzz",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+# Heavy model stack (GPU recommended). Versions match the graded Kaggle run.
+models = [
+  "torch",
+  "torchvision",
+  "transformers==4.46.3",
+  "accelerate",
+  "ultralytics",
+  "sam2",
+]
+viz = ["matplotlib", "pandas"]
+dev = ["pytest>=7", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/AgusCeballosPratto/zero-shot-scene-understanding"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scene_understanding = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "RUF022"]
